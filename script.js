@@ -315,6 +315,17 @@ class ModelShowcase {
             const currentStorageType = this.publishing.storageType || 'github';
             storageTypeSelect.value = currentStorageType;
             storageTypeSelect.dispatchEvent(new Event('change'));
+            
+            // Pre-fill GitHub settings if not already set
+            if (this.publishing.storageType === 'github') {
+                if (!this.publishing.githubUsername) {
+                    this.publishing.githubUsername = 'imagniahf-design';
+                }
+                if (!this.publishing.githubRepo) {
+                    this.publishing.githubRepo = '3d-model-showcase-fixed';
+                }
+                this.savePublishing();
+            }
         }
     }
 
